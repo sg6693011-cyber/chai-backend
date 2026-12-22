@@ -1,13 +1,19 @@
 // require('dotenv').config({path:'./env'})
 import dotenv from "dotenv"
-
+import express from "express"
 import mongoose from "mongoose";
 import {DB_NAME} from "./constants.js";
 import connectDB from "./db/index.js";
+import userRouter from "./routes/user.routes.js";
+
+
 
 dotenv.config({
     path:'./.env'
 })
+
+const app=express()
+app.use("/api/v1/users", userRouter);
 
 connectDB()
 .then(()=>{

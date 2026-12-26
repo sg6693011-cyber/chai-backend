@@ -1,0 +1,5 @@
+name: youtubechai
+values:
+  - key: server
+    value: ''
+color: 0
